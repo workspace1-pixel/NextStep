@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>NextStep — legal self-help</title>
+<style>
+  :root{
+    --paper:#F6F3EC;
+    --paper-alt:#EFEADF;
+    --ink:#172440;
+    --ink-soft:#4A5578;
+    --gold:#B98428;
+    --gold-deep:#8C6318;
+    --red:#9C3B2E;
+    --green:#3C6E4F;
+    --line:#DAD2BC;
+    --radius:10px;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .app{
+    max-width:480px;
+    margin:0 auto;
+    min-height:100vh;
+    background:var(--paper);
+    display:flex;
+    flex-direction:column;
+    border-left:1px solid var(--line);
+    border-right:1px solid var(--line);
+  }
+
+  /* ---------- header ---------- */
+  header.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 18px;
+    border-bottom:1px solid var(--line);
+    background:var(--paper);
+    position:sticky;
+    top:0;
+    z-index:5;
+  }
+  .brand{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  .brand .mark{
+    font-weight:800;
+    letter-spacing:0.02em;
+    font-size:18px;
+  }
+  .brand .mark .dot{color:var(--gold);}
+  .brand .sub{
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  .data-meter{
+    font-size:10.5px;
+    color:var(--ink-soft);
+    text-align:right;
+    line-height:1.3;
+    font-variant-numeric:tabular-nums;
+  }
+  .data-meter b{color:var(--green); font-weight:700;}
+
+  .backbar{
+    display:none;
+    align-items:center;
+    gap:10px;
+    padding:10px 18px;
+    border-bottom:1px solid var(--line);
+    background:var(--paper-alt);
+  }
+  .backbar.show{display:flex;}
+  .backbtn{
+    background:none;border:none;cursor:pointer;
+    font-family:var(--sans);
+    font-size:14px;font-weight:700;color:var(--ink);
+    display:flex;align-items:center;gap:6px;
+    padding:4px 0;
+  }
+  .backbar .crumb{font-size:12px;color:var(--ink-soft);}
+
+  main{flex:1;padding:20px 18px 40px;}
+
+  /* ---------- screens ---------- */
+  .screen{display:none;}
+  .screen.active{display:block; animation:fade .18s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+  /* ---------- home ---------- */
+  .hero{
+    padding:6px 0 22px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-size:30px;
+    line-height:1.15;
+    margin:0 0 10px;
+    font-weight:700;
+  }
+  .hero p{
+    color:var(--ink-soft);
+    font-size:15px;
+    line-height:1.5;
+    margin:0;
+    max-width:38ch;
+  }
+
+  .stamp{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:1.5px dashed var(--gold-deep);
+    color:var(--gold-deep);
+    border-radius:50%;
+    width:76px;height:76px;
+    font-size:9.5px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    text-align:center;
+    transform:rotate(-9deg);
+    line-height:1.3;
+    flex-shrink:0;
+  }
+
+  .howitworks{
+    display:flex;
+    gap:10px;
+    margin:6px 0 26px;
+    padding:14px;
+    background:var(--paper-alt);
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+  }
+  .howitworks .step{flex:1; text-align:left;}
+  .howitworks .step .n{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:20px;
+    color:var(--gold-deep);
+  }
+  .howitworks .step p{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    margin:2px 0 0;
+    line-height:1.35;
+  }
+
+  .topics-label{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    font-weight:700;
+    margin:0 0 10px;
+  }
+
+  .topic-card{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    width:100%;
+    text-align:left;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    margin-bottom:12px;
+    cursor:pointer;
+    font-family:var(--sans);
+  }
+  .topic-card:active{background:var(--paper-alt);}
+  .topic-card .icon{
+    width:42px;height:42px;flex-shrink:0;
+    border-radius:8px;
+    background:var(--paper-alt);
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;
+  }
+  .topic-card .txt h3{margin:0 0 3px; font-size:16px;}
+  .topic-card .txt p{margin:0; font-size:12.5px; color:var(--ink-soft); line-height:1.4;}
+  .topic-card .arrow{margin-left:auto; color:var(--gold-deep); font-size:18px;}
+
+  .footnote{
+    margin-top:24px;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    line-height:1.5;
+    border-top:1px solid var(--line);
+    padding-top:14px;
+  }
+
+  /* ---------- info screen ---------- */
+  .topic-header{margin-bottom:18px;}
+  .topic-header .eyebrow{
+    font-size:11px; text-transform:uppercase; letter-spacing:0.06em;
+    color:var(--gold-deep); font-weight:800; margin:0 0 6px;
+  }
+  .topic-header h2{
+    font-family:var(--serif); font-size:24px; margin:0 0 8px; line-height:1.2;
+  }
+  .topic-header p{color:var(--ink-soft); font-size:14px; margin:0; line-height:1.5;}
+
+  details.acc{
+    border:1px solid var(--line);
+    border-radius:8px;
+    margin-bottom:9px;
+    background:#fff;
+    overflow:hidden;
+  }
+  details.acc summary{
+    list-style:none;
+    cursor:pointer;
+    padding:13px 14px;
+    font-weight:700;
+    font-size:14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  details.acc summary::-webkit-details-marker{display:none;}
+  details.acc summary .plus{
+    color:var(--gold-deep); font-size:18px; font-weight:400; flex-shrink:0;
+    transition:transform .15s ease;
+  }
+  details.acc[open] summary .plus{transform:rotate(45deg);}
+  details.acc .body{
+    padding:0 14px 14px;
+    font-family:var(--serif);
+    font-size:14.5px;
+    line-height:1.55;
+    color:#2b3555;
+  }
+  details.acc .body ul{margin:6px 0; padding-left:18px;}
+  details.acc .body li{margin-bottom:4px;}
+  .flag{
+    display:inline-block;
+    background:#F3E3D3; color:var(--red);
+    font-size:11px; font-weight:800;
+    padding:2px 8px; border-radius:20px;
+    margin-bottom:8px;
+  }
+
+  .cta-row{
+    margin-top:22px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:none;
+    border-radius:8px;
+    padding:14px 16px;
+    font-family:var(--sans);
+    font-weight:700;
+    font-size:14.5px;
+    cursor:pointer;
+    text-align:center;
+  }
+  .btn-primary{background:var(--ink); color:#fff;}
+  .btn-primary:active{background:#0e1830;}
+  .btn-secondary{background:transparent; color:var(--ink); border:1.5px solid var(--line);}
+  .btn-secondary:active{background:var(--paper-alt);}
+  .btn-gold{background:var(--gold); color:#fff;}
+  .btn-block{width:100%;}
+  .btn:disabled{opacity:0.45; cursor:not-allowed;}
+
+  /* ---------- wizard ---------- */
+  .progress{
+    display:flex; gap:5px; margin-bottom:22px;
+  }
+  .progress .seg{
+    flex:1; height:4px; border-radius:3px; background:var(--line);
+  }
+  .progress .seg.done{background:var(--gold);}
+  .qlabel{font-size:11px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; font-weight:700; margin-bottom:8px;}
+  .qtext{font-family:var(--serif); font-size:20px; line-height:1.3; margin:0 0 20px;}
+  .field input[type=text], .field input[type=tel], .field textarea{
+    width:100%;
+    padding:13px 14px;
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    font-family:var(--sans);
+    font-size:15px;
+    background:#fff;
+    color:var(--ink);
+  }
+  .field textarea{min-height:90px; resize:vertical;}
+  .field input:focus, .field textarea:focus, .optbtn:focus-visible, .btn:focus-visible{
+    outline:3px solid #C9A24C55; outline-offset:1px;
+  }
+  .optlist{display:flex; flex-direction:column; gap:9px;}
+  .optbtn{
+    text-align:left;
+    padding:14px;
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    background:#fff;
+    font-family:var(--sans);
+    font-size:14.5px;
+    font-weight:600;
+    cursor:pointer;
+    color:var(--ink);
+  }
+  .optbtn.sel{border-color:var(--gold); background:#FBF3E2; color:var(--gold-deep);}
+  .wizard-nav{display:flex; gap:10px; margin-top:26px;}
+  .wizard-nav .btn{flex:1;}
+
+  /* ---------- document ---------- */
+  .doc-wrap{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 16px;
+    margin-bottom:18px;
+    position:relative;
+  }
+  .doc-wrap .stamp{
+    position:absolute; top:-14px; right:-10px;
+  }
+  .doc-text{
+    font-family:var(--serif);
+    font-size:13.5px;
+    line-height:1.65;
+    white-space:pre-wrap;
+    color:#20284a;
+  }
+  .doc-actions{display:flex; gap:10px; margin-bottom:10px;}
+  .doc-actions .btn{flex:1; font-size:13px; padding:12px;}
+
+  /* ---------- handoff ---------- */
+  .summary-card{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    margin-bottom:18px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+  .summary-card b{color:var(--ink);}
+  .contact-card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:15px;
+    margin-bottom:12px;
+    background:#fff;
+  }
+  .contact-card .org{font-weight:800; font-size:14.5px; margin-bottom:2px;}
+  .contact-card .desc{font-size:12.5px; color:var(--ink-soft); margin-bottom:10px; line-height:1.45;}
+  .contact-card .actions{display:flex; gap:8px; flex-wrap:wrap;}
+  .contact-card a.btn, .contact-card button.btn{font-size:13px; padding:10px 14px; flex:none;}
+
+  .disclaimer{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    background:var(--paper-alt);
+    border-left:3px solid var(--gold);
+    padding:10px 12px;
+    border-radius:4px;
+    margin:18px 0;
+    line-height:1.5;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .screen.active{animation:none;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">Next<span class="dot">·</span>Step</span>
+    </div>
+    <div class="data-meter" id="dataMeter">measuring page…</div>
+  </header>
+
+  <div class="backbar" id="backbar">
+    <button class="backbtn" onclick="goHome()">← Home</button>
+    <span class="crumb" id="crumb"></span>
+  </div>
+
+  <main>
+
+    <!-- ============ HOME ============ -->
+    <section class="screen active" id="screen-home">
+      <div class="hero">
+        <h1>Know what to do next.</h1>
+        <p>Plain-language guidance, a document you can generate for free, and a real person to call when you need one.</p>
+      </div>
+
+      <div class="howitworks">
+        <div class="step"><div class="n">1</div><p>Read what applies to you</p></div>
+        <div class="step"><div class="n">2</div><p>Generate your document</p></div>
+        <div class="step"><div class="n">3</div><p>Get sent to real help</p></div>
+      </div>
+
+      <div class="topics-label">Choose your situation</div>
+
+      <button class="topic-card" onclick="openTopic('estate')">
+        <div class="icon">🕊️</div>
+        <div class="txt">
+          <h3>Someone has passed away</h3>
+          <p>Reporting a deceased estate to the Master of the High Court</p>
+        </div>
+        <div class="arrow">›</div>
+      </button>
+
+      <button class="topic-card" onclick="openTopic('muni')">
+        <div class="icon">🏠</div>
+        <div class="txt">
+          <h3>Municipal account arrears</h3>
+          <p>Disputing charges, payment arrangements, indigent support</p>
+        </div>
+        <div class="arrow">›</div>
+      </button>
+
+      <button class="topic-card" onclick="openTopic('service')">
+        <div class="icon">🚧</div>
+        <div class="txt">
+          <h3>No service delivery (Johannesburg)</h3>
+          <p>Water, electricity, refuse, grass cutting, potholes</p>
+        </div>
+        <div class="arrow">›</div>
+      </button>
+
+      <div class="footnote">
+        This is general legal information, not legal advice for your specific case. It won't identify itself as a lawyer and can't replace one. Prototype — content should be reviewed by a paralegal or law clinic partner before real-world use.
+      </div>
+    </section>
+
+    <!-- ============ INFO: ESTATE ============ -->
+    <section class="screen" id="screen-info-estate">
+      <div class="topic-header">
+        <p class="eyebrow">Deceased estates</p>
+        <h2>When someone passes away</h2>
+        <p>Here's what happens to their affairs, and what you need to do — in order.</p>
+      </div>
+
+      <details class="acc" open>
+        <summary>What happens to their money and things now <span class="plus">+</span></summary>
+        <div class="body">The estate is frozen immediately. No one — not even a spouse — may withdraw money from the deceased's bank accounts or deal with anything they owned until the Master of the High Court gives permission. If they were married in community of property, the joint estate freezes too. This protects the estate for everyone entitled to it, but it can create real hardship in the meantime, so acting quickly matters.</div>
+      </details>
+
+      <details class="acc">
+        <summary>Report it within 14 days <span class="plus">+</span></summary>
+        <div class="body">
+          <span class="flag">Time matters</span><br>
+          The surviving spouse or nearest relative should give notice of the death to the Master of the High Court within 14 days. Report it to the Master's office covering wherever the deceased lived for the 12 months before they died. Reporting late doesn't stop you from reporting — but it can add delay, so don't wait.
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Who can report, and how <span class="plus">+</span></summary>
+        <div class="body">Usually the spouse or closest family member reports it, but anyone holding the will or in possession of estate property can. You can report in person at a Master's office, by post, or through the Department of Justice's Deceased Estates Online Portal. Every estate must be reported — there's no minimum value that's exempt.</div>
+      </details>
+
+      <details class="acc">
+        <summary>Documents to gather <span class="plus">+</span></summary>
+        <div class="body">
+          <ul>
+            <li>Certified copy of the death certificate</li>
+            <li>Certified copy of the deceased's ID, and your own</li>
+            <li>Original will, if one exists — you're legally required to hand it in even if you're not named in it</li>
+            <li>Marriage certificate, if applicable</li>
+            <li>A rough list of what they owned and owed</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Two different paths, depending on value <span class="plus">+</span></summary>
+        <div class="body">If the total estate is worth <b>under R250,000</b>, the Master can skip the full formal process and simply appoint a "Master's Representative" using a Letter of Authority — faster and simpler. <b>Over R250,000</b>, the Master appoints a formal Executor using Letters of Executorship, and the estate goes through a valuation and a Liquidation &amp; Distribution account before anything can be paid out or transferred.</div>
+      </details>
+
+      <details class="acc">
+        <summary>If something isn't moving <span class="plus">+</span></summary>
+        <div class="body">Unresolved delays at the Master's office can be escalated to the Chief Master's office in Pretoria. If a bank is the one holding things up, you can complain to the Ombudsman for Banking Services.</div>
+      </details>
+
+      <div class="cta-row">
+        <button class="btn btn-primary btn-block" onclick="startWizard('estate')">Generate my reporting checklist</button>
+        <button class="btn btn-secondary btn-block" onclick="openHandoff('estate')">I'd rather talk to a real person</button>
+      </div>
+    </section>
+
+    <!-- ============ INFO: MUNICIPAL ============ -->
+    <section class="screen" id="screen-info-muni">
+      <div class="topic-header">
+        <p class="eyebrow">Municipal accounts</p>
+        <h2>Behind on your municipal account</h2>
+        <p>You have real rights here — most people just aren't told about them.</p>
+      </div>
+
+      <details class="acc" open>
+        <summary>Know your rights before you pay anything <span class="plus">+</span></summary>
+        <div class="body">Every municipality sets its own credit-control and indigent-support by-law under national law, but the core protections are the same everywhere: you're entitled to a full, itemised statement of your account, and you're entitled to formally dispute an amount you believe is wrong.</div>
+      </details>
+
+      <details class="acc">
+        <summary>Disputing doesn't mean you can stop paying <span class="plus">+</span></summary>
+        <div class="body">
+          <span class="flag">Important</span><br>
+          While a dispute is being investigated, you're required to keep paying whatever isn't in dispute — or an agreed arrangement amount. Doing this protects you from being disconnected purely because a dispute is open. Stop paying entirely, and that protection falls away.
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Ask for a written payment arrangement <span class="plus">+</span></summary>
+        <div class="body">The Municipal Manager's office can agree a formal arrangement to pay arrears off over time. Always get it in writing and keep your own copy — a verbal promise at a counter isn't proof of anything later.</div>
+      </details>
+
+      <details class="acc">
+        <summary>Apply for indigent support if you qualify <span class="plus">+</span></summary>
+        <div class="body">Low-income households can apply to be registered on the municipality's indigent register for reduced tariffs or partial debt relief. This is not automatic — you have to apply, usually with proof of income and household size.</div>
+      </details>
+
+      <details class="acc">
+        <summary>What the municipality can and can't do <span class="plus">+</span></summary>
+        <div class="body">They can restrict or disconnect services, or refer unresolved arrears to debt collectors or a credit bureau — but only after following their own notice process first. It's fair to ask for proof that a notice was properly given before any action was taken.</div>
+      </details>
+
+      <details class="acc">
+        <summary>Local rules matter <span class="plus">+</span></summary>
+        <div class="body">The exact process comes from your own municipality's by-law. In Durban this falls under eThekwini's Credit Control, Debt Collection and Indigent Support Policy — always check your specific municipality rather than assuming a rule from elsewhere applies.</div>
+      </details>
+
+      <div class="cta-row">
+        <button class="btn btn-primary btn-block" onclick="startWizard('muni')">Generate my dispute letter</button>
+        <button class="btn btn-secondary btn-block" onclick="openHandoff('muni')">I'd rather talk to a real person</button>
+      </div>
+    </section>
+
+    <!-- ============ INFO: SERVICE DELIVERY (JOBURG) ============ -->
+    <section class="screen" id="screen-info-service">
+      <div class="topic-header">
+        <p class="eyebrow">Service delivery — Johannesburg</p>
+        <h2>Water, power, refuse, grass, potholes</h2>
+        <p>These are separate departments with separate teams — knowing who to go to (and having proof you went there) is most of the battle.</p>
+      </div>
+
+      <details class="acc" open>
+        <summary>This is a right, not a favour <span class="plus">+</span></summary>
+        <div class="body">Basic municipal services are a legal obligation on the City, not a courtesy — grounded in the Constitution's right of access to sufficient water, the Municipal Systems Act's service-delivery duties, and the Batho Pele service principles (which specifically promise information, courtesy, and redress when things go wrong). Chasing a fault isn't "being difficult" — it's exercising something you're entitled to.</div>
+      </details>
+
+      <details class="acc">
+        <summary>Always get a reference number <span class="plus">+</span></summary>
+        <div class="body">
+          <span class="flag">Do this every time</span><br>
+          Every time you report a fault — by phone, app, or in person — ask for a case or reference number and write it down. Quote it on every follow-up. Without one, your query is easy to lose, and duplicate reports without a reference number just slow things down further.
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Who handles what <span class="plus">+</span></summary>
+        <div class="body">
+          <ul>
+            <li><b>Water, sewage, burst pipes, leaking meters</b> — Johannesburg Water</li>
+            <li><b>Electricity outages, faults, illegal connections</b> — City Power</li>
+            <li><b>Missed refuse collection, illegal dumping</b> — Pikitup</li>
+            <li><b>Potholes, storm drains, road signage</b> — Johannesburg Roads Agency (JRA)</li>
+            <li><b>Grass cutting, parks, fallen trees</b> — Johannesburg City Parks and Zoo</li>
+          </ul>
+          The City's general line, Joburg Connect (0860 562 874), can route you to any of these through its menu options if you don't have the direct number handy.
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>There are turnaround targets <span class="plus">+</span></summary>
+        <div class="body">Johannesburg Water, for example, publishes response targets — a sewer issue should be attended to within about 24 hours, a burst pipe within 24–48 hours. If your case blows past a published target with no update, that's your cue to escalate, not to keep waiting quietly.</div>
+      </details>
+
+      <details class="acc">
+        <summary>Potholes and vehicle damage <span class="plus">+</span></summary>
+        <div class="body">If a pothole damages your vehicle, you may have grounds to claim for the repair cost from the City — but this depends on proving the City knew (or should have known) about the pothole and failed to act in time. Keep your reference number, photos of the pothole, and repair quotes — a paralegal or attorney can advise on whether a claim is worth pursuing.</div>
+      </details>
+
+      <details class="acc">
+        <summary>If nothing moves <span class="plus">+</span></summary>
+        <div class="body">Reported it, got a reference number, and still nothing? Escalate to your ward councillor first — they can often unblock things faster than the call centre. If that stalls too, a formal complaint to the Public Protector for maladministration is a real option, especially where the same fault has dragged on for weeks with no explanation.</div>
+      </details>
+
+      <div class="cta-row">
+        <button class="btn btn-primary btn-block" onclick="startWizard('service')">Generate my complaint record</button>
+        <button class="btn btn-secondary btn-block" onclick="openHandoff('service')">I'd rather talk to a real person</button>
+      </div>
+    </section>
+
+    <!-- ============ WIZARD ============ -->
+    <section class="screen" id="screen-wizard">
+      <div class="progress" id="wizProgress"></div>
+      <div id="wizQuestion"></div>
+      <div class="wizard-nav">
+        <button class="btn btn-secondary" id="wizBack" onclick="wizStep(-1)">Back</button>
+        <button class="btn btn-primary" id="wizNext" onclick="wizStep(1)">Next</button>
+      </div>
+    </section>
+
+    <!-- ============ DOCUMENT ============ -->
+    <section class="screen" id="screen-doc">
+      <div class="topic-header">
+        <p class="eyebrow" id="docEyebrow">Your document</p>
+        <h2 id="docTitle">Ready</h2>
+        <p>Review it, then download, print, or take it straight to the right office.</p>
+      </div>
+
+      <div class="doc-wrap">
+        <div class="stamp">ready<br>to send</div>
+        <div class="doc-text" id="docText"></div>
+      </div>
+
+      <div class="doc-actions">
+        <button class="btn btn-secondary" onclick="downloadDoc()">⬇ Download .txt</button>
+        <button class="btn btn-secondary" onclick="window.print()">🖨 Print / Save PDF</button>
+      </div>
+
+      <div class="disclaimer">This document is built from general legal information, not advice about your specific situation. Have it checked by a paralegal, law clinic, or Legal Aid before relying on it for something important.</div>
+
+      <button class="btn btn-gold btn-block" onclick="goHandoffFromDoc()">Get this to a real person →</button>
+    </section>
+
+    <!-- ============ HANDOFF ============ -->
+    <section class="screen" id="screen-handoff">
+      <div class="topic-header">
+        <p class="eyebrow">Human help</p>
+        <h2>You don't have to do this alone</h2>
+        <p>Here's who can actually help with your case, and how to reach them right now.</p>
+      </div>
+
+      <div class="summary-card" id="handoffSummary"></div>
+
+      <div id="handoffContacts"></div>
+
+      <div class="disclaimer">Contact details shown here are real public services. In this prototype they're not auto-updated — always confirm current hours and numbers, since these can change.</div>
+
+      <button class="btn btn-secondary btn-block" onclick="goHome()">Back to home</button>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* ---------------- state ---------------- */
+let currentTopic = null;         // 'estate' | 'muni' | 'service'
+let wizIndex = 0;
+let estateData = {};
+let muniData = {};
+let serviceData = {};
+
+function currentData(){
+  if(currentTopic==='estate') return estateData;
+  if(currentTopic==='muni') return muniData;
+  return serviceData;
+}
+// the refNumber sub-step only applies if the person said they already have one
+function shouldSkip(topic, index, data){
+  if(topic==='service' && wizards.service[index].key==='refNumber'){
+    return data.prior !== 'Yes, and I have a reference number';
+  }
+  return false;
+}
+
+/* ---------------- navigation ---------------- */
+function showScreen(id, crumbText){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const bar = document.getElementById('backbar');
+  if(id === 'screen-home'){ bar.classList.remove('show'); }
+  else { bar.classList.add('show'); document.getElementById('crumb').textContent = crumbText || ''; }
+  window.scrollTo(0,0);
+}
+function goHome(){ currentTopic=null; showScreen('screen-home'); }
+const topicMeta = {
+  estate: {screen:'screen-info-estate', crumb:'Deceased estates'},
+  muni:   {screen:'screen-info-muni',   crumb:'Municipal arrears'},
+  service:{screen:'screen-info-service',crumb:'Service delivery'}
+};
+function openTopic(t){
+  currentTopic = t;
+  showScreen(topicMeta[t].screen, topicMeta[t].crumb);
+}
+
+/* ---------------- wizard config ---------------- */
+const wizards = {
+  estate: [
+    {key:'name', type:'text', label:'Step 1 of 6', q:"What was the full name of the person who has passed away?", placeholder:'Full name'},
+    {key:'date', type:'text', label:'Step 2 of 6', q:"When did they pass away?", placeholder:'e.g. 12 March 2026'},
+    {key:'relationship', type:'options', label:'Step 3 of 6', q:"What's your relationship to them?", options:['Spouse / life partner','Child','Other family member','Not a relative, but holding the will/property']},
+    {key:'value', type:'options', label:'Step 4 of 6', q:"Roughly how much is everything they owned worth in total?", options:['Under R250,000','Over R250,000','Not sure yet']},
+    {key:'will', type:'options', label:'Step 5 of 6', q:"Do you know if they left a will?", options:['Yes, there is a will','No will that I know of','Not sure — still checking']},
+    {key:'phone', type:'text', label:'Step 6 of 6', q:"Your name and a contact number, for the top of the document.", placeholder:'e.g. Thandiwe Mokoena, 082 000 0000'},
+  ],
+  muni: [
+    {key:'municipality', type:'text', label:'Step 1 of 6', q:"Which municipality is this account with?", placeholder:'e.g. eThekwini Municipality'},
+    {key:'account', type:'text', label:'Step 2 of 6', q:"What's the municipal account number?", placeholder:'Account number'},
+    {key:'address', type:'text', label:'Step 3 of 6', q:"What's the property address on the account?", placeholder:'Property address'},
+    {key:'issue', type:'options', label:'Step 4 of 6', q:"What's going on with the account?", options:['I want to dispute an amount that looks wrong','I owe arrears and can\'t pay it all at once','I received a disconnection notice']},
+    {key:'reason', type:'textarea', label:'Step 5 of 6', q:"In a few words, what happened?", placeholder:'e.g. My electricity reading looks far too high for two months in a row.'},
+    {key:'phone', type:'text', label:'Step 6 of 6', q:"Your name and a contact number, for the top of the document.", placeholder:'e.g. Sipho Ndlovu, 082 000 0000'},
+  ],
+  service: [
+    {key:'issue', type:'options', label:'Step 1 of 6', q:"Which service is the problem?", options:['Water / sewage','Electricity','Refuse not collected','Grass / park not maintained','Pothole / road damage']},
+    {key:'address', type:'text', label:'Step 2 of 6', q:"What's the address or area affected?", placeholder:'Address or area'},
+    {key:'since', type:'text', label:'Step 3 of 6', q:"Since when has this been a problem?", placeholder:'e.g. 3 days, or since 10 August'},
+    {key:'prior', type:'options', label:'Step 4 of 6', q:"Have you already reported this?", options:['Yes, and I have a reference number','Yes, but I was not given a reference number','No, this is the first report']},
+    {key:'refNumber', type:'text', label:'Step 4b', q:"What's the reference number?", placeholder:'Reference / case number'},
+    {key:'describe', type:'textarea', label:'Step 5 of 6', q:"Briefly describe what's happening.", placeholder:'e.g. No electricity since Saturday night, whole street affected.'},
+    {key:'phone', type:'text', label:'Step 6 of 6', q:"Your name and a contact number, for the top of the document.", placeholder:'e.g. Lindiwe Dube, 082 000 0000'},
+  ]
+};
+
+const serviceInfo = {
+  'Water / sewage': {dept:'Johannesburg Water', phone:'011 375 5555', altPhone:'0860 562 874', target:'roughly 24 hours for a sewer issue and 24–48 hours for a burst pipe or major leak, per Johannesburg Water\'s published targets'},
+  'Electricity': {dept:'City Power', phone:'011 490 7484', altPhone:'0800 202 925', escalation:'0800 003 156', target:'no single published turnaround, but a multi-day outage with no update is a clear reason to escalate'},
+  'Refuse not collected': {dept:'Pikitup', phone:'0860 562 874', email:'info@pikitup.co.za', target:'a missed collection should be reported the same week, and a repeated pattern is worth escalating in writing'},
+  'Grass / park not maintained': {dept:'Johannesburg City Parks and Zoo', phone:'0860 562 874 (option 0)', target:'no fixed published turnaround — a written record and persistence matter most here'},
+  'Pothole / road damage': {dept:'Johannesburg Roads Agency (JRA)', phone:'0800 002 587', altPhone:'0860 562 874 (option 5)', email:'hotline@jra.org.za', target:'no single fixed turnaround, but if this pothole damages a vehicle, your reference number and photos may support a claim against the City'}
+};
+
+const wizardCrumb = {estate:'Estate checklist', muni:'Dispute letter', service:'Complaint record'};
+
+function startWizard(t){
+  currentTopic = t;
+  wizIndex = 0;
+  if(t==='estate') estateData = {};
+  if(t==='muni') muniData = {};
+  if(t==='service') serviceData = {};
+  showScreen('screen-wizard', wizardCrumb[t]);
+  renderWizard();
+}
+
+function renderWizard(){
+  const list = wizards[currentTopic];
+  const q = list[wizIndex];
+  const data = currentData();
+
+  const prog = document.getElementById('wizProgress');
+  prog.innerHTML = list.map((_,i)=>`<div class="seg ${i<=wizIndex?'done':''}"></div>`).join('');
+
+  let html = `<div class="qlabel">${q.label}</div><div class="qtext">${q.q}</div>`;
+  if(q.type==='text'){
+    html += `<div class="field"><input type="text" id="wizInput" placeholder="${q.placeholder}" value="${data[q.key]||''}"></div>`;
+  } else if(q.type==='textarea'){
+    html += `<div class="field"><textarea id="wizInput" placeholder="${q.placeholder}">${data[q.key]||''}</textarea></div>`;
+  } else if(q.type==='options'){
+    html += `<div class="optlist">` + q.options.map(o=>
+      `<button type="button" class="optbtn ${data[q.key]===o?'sel':''}" onclick="selectOption('${q.key}','${o.replace(/'/g,"\\'")}')">${o}</button>`
+    ).join('') + `</div>`;
+  }
+  document.getElementById('wizQuestion').innerHTML = html;
+  document.getElementById('wizBack').disabled = (wizIndex===0);
+  document.getElementById('wizNext').textContent = (wizIndex===list.length-1) ? 'Generate document' : 'Next';
+}
+
+function selectOption(key, val){
+  const data = currentData();
+  data[key] = val;
+  // moving straight on after picking an option feels snappier than a separate tap on Next
+  if(key==='issue' || key==='prior' || key==='relationship' || key==='value' || key==='will'){
+    setTimeout(()=>wizStep(1), 150);
+  } else {
+    renderWizard();
+  }
+}
+
+function wizStep(dir){
+  const list = wizards[currentTopic];
+  const q = list[wizIndex];
+  const data = currentData();
+
+  if(dir===1){
+    if(q.type==='text' || q.type==='textarea'){
+      const val = document.getElementById('wizInput') ? document.getElementById('wizInput').value.trim() : (data[q.key]||'');
+      data[q.key] = val;
+    }
+    let next = wizIndex;
+    do{ next++; } while(next < list.length && shouldSkip(currentTopic, next, data));
+    if(next >= list.length){
+      buildDocument();
+      return;
+    }
+    wizIndex = next;
+  } else {
+    let prev = wizIndex;
+    do{ prev--; } while(prev >= 0 && shouldSkip(currentTopic, prev, data));
+    if(prev < 0){ openTopic(currentTopic); return; }
+    wizIndex = prev;
+  }
+  renderWizard();
+}
+
+/* ---------------- document generation ---------------- */
+let currentDocText = '';
+
+const docMeta = {
+  estate:  {eyebrow:'Deceased estates',  title:'Your estate reporting checklist',      crumb:'Estate checklist'},
+  muni:    {eyebrow:'Municipal accounts',title:'Your dispute / arrangement letter',    crumb:'Dispute letter'},
+  service: {eyebrow:'Service delivery',  title:'Your complaint & escalation record',   crumb:'Complaint record'}
+};
+
+function buildDocument(){
+  if(currentTopic==='estate') currentDocText = buildEstateDoc(estateData);
+  else if(currentTopic==='muni') currentDocText = buildMuniDoc(muniData);
+  else currentDocText = buildServiceDoc(serviceData);
+
+  const meta = docMeta[currentTopic];
+  document.getElementById('docEyebrow').textContent = meta.eyebrow;
+  document.getElementById('docTitle').textContent = meta.title;
+  document.getElementById('docText').textContent = currentDocText;
+  showScreen('screen-doc', meta.crumb);
+}
+
+function buildEstateDoc(d){
+  const name = d.name || '[name of the deceased]';
+  const date = d.date || '[date of death]';
+  const reporter = (d.phone||'').split(',')[0] || '[your name]';
+  const phone = d.phone || '[your name and number]';
+  const rel = d.relationship || '[relationship]';
+
+  let pathText;
+  if(d.value === 'Under R250,000'){
+    pathText = "This estate looks like it may qualify for the simpler route: the Master appoints a 'Master's Representative' using a Letter of Authority, instead of a full Executor process.";
+  } else if(d.value === 'Over R250,000'){
+    pathText = "This estate will likely go through the full process: the Master appoints a formal Executor using Letters of Executorship, and the estate needs a valuation and a Liquidation & Distribution account before anything can be finalised.";
+  } else {
+    pathText = "Not sure of the value yet — that's fine. The Master's office will confirm it and tell you which route applies once you report it.";
+  }
+
+  let willLine;
+  if(d.will === 'Yes, there is a will'){
+    willLine = "[ ] Original will — bring it with you, you mentioned there is one";
+  } else if(d.will === 'No will that I know of'){
+    willLine = "[ ] Will — none known. If you later find one, you're legally required to hand it to the Master, even if you're not named in it.";
+  } else {
+    willLine = "[ ] Will — check their papers and ask family. You're legally required to hand one in if you find it, even if you're not named in it.";
+  }
+
+  return `ESTATE REPORTING CHECKLIST
+Prepared with NextStep — general information only, not legal advice.
+
+Deceased: ${name}
+Date of death: ${date}
+Reported by: ${reporter} (${rel})
+Contact number: ${phone}
+
+ESTIMATED ESTATE VALUE: ${d.value || 'not specified'}
+${pathText}
+
+WHERE TO GO
+Take this checklist to the Master of the High Court office covering wherever ${name} lived for the 12 months before they died — or report through the Department of Justice's Deceased Estates Online Portal.
+
+BRING WITH YOU
+[ ] Certified copy of the death certificate
+[ ] Certified copy of ${name}'s ID
+[ ] Your own ID
+${willLine}
+[ ] Marriage certificate, if ${name} was married
+[ ] A rough list of what ${name} owned (bank accounts, property, vehicle, etc.) and owed
+
+REMINDER
+Report the death within 14 days of when it happened, if you can — this keeps things moving and avoids extra delay. Every estate must be reported, no matter its size.
+
+If things stall: unresolved delays can be raised with the Chief Master's office. If a bank is the hold-up, the Ombudsman for Banking Services can help.`;
+}
+
+function buildMuniDoc(d){
+  const municipality = d.municipality || '[municipality name]';
+  const account = d.account || '[account number]';
+  const address = d.address || '[property address]';
+  const phone = d.phone || '[your name and number]';
+  const name = (d.phone||'').split(',')[0] || '[your name]';
+  const reason = d.reason || '[add a short description of what happened]';
+
+  let issueText, requestLine;
+  if(d.issue === "I want to dispute an amount that looks wrong"){
+    issueText = "formally dispute an amount on my account that I believe is incorrect.";
+    requestLine = "An investigation into the disputed amount, with reasons given in writing.";
+  } else if(d.issue === "I owe arrears and can't pay it all at once"){
+    issueText = "request a formal, written payment arrangement for arrears I'm currently unable to pay in full.";
+    requestLine = "A written payment arrangement, and information on applying for indigent support if I qualify.";
+  } else {
+    issueText = "respond to a disconnection notice I received, and request that services not be disconnected while this is resolved.";
+    requestLine = "Written confirmation of the notice process that was followed, and an opportunity to arrange payment before any disconnection.";
+  }
+
+  return `MUNICIPAL ACCOUNT — DISPUTE / ARRANGEMENT REQUEST
+Prepared with NextStep — general information only, not legal advice.
+
+To: The Municipal Manager, ${municipality}
+Re: Account number ${account}
+Property address: ${address}
+
+Dear Sir/Madam,
+
+I am the account holder for the above property. I am writing to ${issueText}
+
+${reason}
+
+I request:
+1. A full, itemised statement of this account.
+2. ${requestLine}
+
+I understand that, under the municipality's Credit Control, Debt Collection and Indigent Support By-law, I remain responsible for paying any undisputed portion of this account while this matter is investigated, and I will continue to do so.
+
+Please respond in writing and direct correspondence to me at the details below.
+
+Regards,
+${name}
+Account holder
+${phone}`;
+}
+
+function buildServiceDoc(d){
+  const info = serviceInfo[d.issue] || {dept:'the relevant City of Johannesburg department', phone:'0860 562 874', target:'a reasonable turnaround'};
+  const address = d.address || '[address / area]';
+  const since = d.since || '[since when]';
+  const describe = d.describe || '[describe what is happening]';
+  const name = (d.phone||'').split(',')[0] || '[your name]';
+  const phone = d.phone || '[your name and number]';
+
+  let priorText;
+  if(d.prior === 'Yes, and I have a reference number'){
+    priorText = `I previously reported this. Reference number: ${d.refNumber || '[reference number]'}.`;
+  } else if(d.prior === 'Yes, but I was not given a reference number'){
+    priorText = "I previously reported this by phone or in person, but was not given a reference number. Please confirm one now and provide it for my records.";
+  } else {
+    priorText = "This is the first time I am reporting this issue.";
+  }
+
+  const potholeNote = (d.issue === 'Pothole / road damage')
+    ? `\nNOTE: if this pothole has caused vehicle damage, I am keeping photographs, this reference number, and repair quotes to support a possible damages claim.`
+    : '';
+
+  return `SERVICE DELIVERY COMPLAINT & ESCALATION RECORD
+Prepared with NextStep — general information only, not legal advice.
+
+To: ${info.dept}
+Re: ${d.issue || 'service delivery issue'} at ${address}
+
+Reported by: ${name}
+Contact number: ${phone}
+
+ISSUE
+${describe}
+
+This has been a problem since: ${since}
+
+PRIOR REPORTING
+${priorText}
+
+REQUEST
+1. A case/reference number for this report, if one has not already been issued.
+2. Confirmation of expected turnaround — I understand the guideline for this type of issue is ${info.target}.
+3. Written notice if this will take longer than expected.
+${potholeNote}
+
+FOLLOW-UP PLAN
+If I receive no update and this is not resolved within 14 days, I will escalate this matter to my ward councillor and, if necessary, lodge a complaint with the Public Protector.
+
+Regards,
+${name}`;
+}
+
+function downloadDoc(){
+  const blob = new Blob([currentDocText], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const filenames = {estate:'estate-reporting-checklist', muni:'municipal-dispute-letter', service:'service-delivery-complaint'};
+  a.download = filenames[currentTopic] + '.txt';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+/* ---------------- handoff ---------------- */
+function openHandoff(topic){
+  currentTopic = topic;
+  renderHandoff();
+  showScreen('screen-handoff', 'Get human help');
+}
+function goHandoffFromDoc(){ renderHandoff(); showScreen('screen-handoff','Get human help'); }
+
+const LEGAL_AID_CARD = {
+  org:'Legal Aid South Africa',
+  desc:'Free legal advice line, weekdays 7am–7pm.',
+  actions:[
+    {label:'Call 0800 110 110', href:'tel:0800110110'},
+    {label:'Please Call Me: 079 835 7179', href:'sms:0798357179'}
+  ]
+};
+const WARD_COUNCILLOR_CARD = {
+  org:'Your ward councillor',
+  desc:'Councillors can often unblock a stuck municipal query faster than a call centre.',
+  actions:[{label:'Search "find my ward councillor"', href:'https://www.google.com/search?q=find+my+ward+councillor+south+africa'}]
+};
+const PUBLIC_PROTECTOR_CARD = {
+  org:'Public Protector South Africa',
+  desc:'For maladministration — use this once you\'ve already tried the department and your councillor and nothing has moved.',
+  actions:[{label:'Call 0800 112 040', href:'tel:0800112040'}]
+};
+
+function renderHandoff(){
+  let summaryHtml = '', contacts = [];
+
+  if(currentTopic==='estate'){
+    const data = estateData, hasData = Object.keys(data).length>0;
+    summaryHtml = hasData
+      ? `<b>Matter:</b> Reporting a deceased estate<br><b>Deceased:</b> ${data.name||'—'}<br><b>Estimated value:</b> ${data.value||'not specified'}<br><b>Reported by:</b> ${data.relationship||'—'}`
+      : `<b>Matter:</b> Reporting a deceased estate`;
+    contacts = [
+      {org:'Master of the High Court', desc:'This is who actually handles the estate. Find your nearest office or report online.',
+       actions:[{label:'Open DOJ deceased estates portal', href:'https://www.justice.gov.za/master/deceased.html'}]},
+      LEGAL_AID_CARD,
+      {org:'A university law clinic', desc:'Law schools run free legal clinics staffed by supervised law students — good for disputes over a will or an executor.',
+       actions:[{label:'Search "law clinic near me"', href:'https://www.google.com/search?q=university+law+clinic+near+me+south+africa'}]}
+    ];
+
+  } else if(currentTopic==='muni'){
+    const data = muniData, hasData = Object.keys(data).length>0;
+    summaryHtml = hasData
+      ? `<b>Matter:</b> Municipal account issue<br><b>Municipality:</b> ${data.municipality||'—'}<br><b>Account:</b> ${data.account||'—'}<br><b>Issue:</b> ${data.issue||'—'}`
+      : `<b>Matter:</b> Municipal account issue`;
+    contacts = [
+      {org:'eThekwini Municipality — Contact Centre', desc:'Toll-free, for account queries, disputes and disconnection notices. If you\'re outside Durban, contact your own municipality instead.',
+       actions:[{label:'Call 080 311 1111', href:'tel:0803111111'}]},
+      LEGAL_AID_CARD,
+      WARD_COUNCILLOR_CARD
+    ];
+
+  } else {
+    const data = serviceData, hasData = Object.keys(data).length>0;
+    const info = serviceInfo[data.issue] || null;
+    summaryHtml = hasData
+      ? `<b>Matter:</b> Service delivery issue<br><b>Service:</b> ${data.issue||'—'}<br><b>Location:</b> ${data.address||'—'}<br><b>Ongoing since:</b> ${data.since||'—'}`
+      : `<b>Matter:</b> Service delivery issue`;
+
+    if(info){
+      const deptActions = [{label:`Call ${info.phone}`, href:'tel:'+info.phone.replace(/[^0-9]/g,'')}];
+      if(info.altPhone) deptActions.push({label:`Alt: ${info.altPhone}`, href:'tel:'+info.altPhone.replace(/[^0-9]/g,'')});
+      contacts.push({org:info.dept, desc:`The department that actually handles this. Quote your reference number on every call.`, actions:deptActions});
+      if(info.escalation){
+        contacts.push({org:info.dept+' — Escalation line', desc:'Use this if the normal call centre line isn\'t resolving it.',
+          actions:[{label:`Call ${info.escalation}`, href:'tel:'+info.escalation.replace(/[^0-9]/g,'')}]});
+      }
+    }
+    contacts.push({org:'Joburg Connect — general line', desc:'Routes to any City department if you don\'t have the direct number handy.',
+      actions:[{label:'Call 0860 562 874', href:'tel:0860562874'}]});
+    contacts.push(WARD_COUNCILLOR_CARD);
+    contacts.push(PUBLIC_PROTECTOR_CARD);
+  }
+
+  document.getElementById('handoffSummary').innerHTML = summaryHtml + `<br><br>Show this summary to whoever helps you — you won't need to explain everything again from scratch.`;
+
+  document.getElementById('handoffContacts').innerHTML = contacts.map(c=>`
+    <div class="contact-card">
+      <div class="org">${c.org}</div>
+      <div class="desc">${c.desc}</div>
+      <div class="actions">
+        ${c.actions.map(a=>`<a class="btn btn-secondary" href="${a.href}" target="_blank" rel="noopener">${a.label}</a>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ---------------- data-usage meter ---------------- */
+window.addEventListener('load', ()=>{
+  try{
+    const size = new Blob([document.documentElement.outerHTML]).size;
+    const kb = (size/1024).toFixed(0);
+    document.getElementById('dataMeter').innerHTML = `<b>~${kb} KB</b><br>this whole app`;
+  }catch(e){
+    document.getElementById('dataMeter').textContent = '';
+  }
+});
+</script>
+</body>
+</html>
